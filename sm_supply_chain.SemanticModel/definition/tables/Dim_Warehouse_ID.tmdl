@@ -1,0 +1,23 @@
+table Dim_Warehouse_ID
+	lineageTag: 68b356b6-2239-4737-9d1d-980380af1b5f
+	sourceLineageTag: [dbo].[Dim_Warehouse_ID]
+
+	column Warehouse_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: dd12d317-42d5-4287-b44a-f551cb73effa
+		sourceLineageTag: Warehouse_ID
+		summarizeBy: none
+		sourceColumn: Warehouse_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Warehouse_ID = entity
+		mode: directLake
+		source
+			entityName: Dim_Warehouse_ID
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,24 @@
+relationship a625ecd7-2720-29f6-94c6-57bf4653b274
+	fromColumn: Fact_Inventory.Date
+	toColumn: Dim_Date.Date
+
+relationship 733ae900-214f-83d1-5bd4-0fba79238bf9
+	fromColumn: Fact_Inventory.Region
+	toColumn: Dim_Region.Region
+
+relationship e1977c95-4c2f-b98a-4291-074de5626999
+	fromColumn: Fact_Inventory.SKU_ID
+	toColumn: Dim_SKU_ID.SKU_ID
+
+relationship 735a2ada-6dfa-4a1e-fd1e-ede56ddb6874
+	fromColumn: Fact_Inventory.SKU_Warehouse_ID
+	toColumn: Dim_Sku_Warehouse.SKU_Warehouse_ID
+
+relationship d209f2bf-30ad-d769-dc80-38628fbf1c2a
+	fromColumn: Fact_Inventory.Supplier_ID
+	toColumn: Dim_Supplier.Supplier_ID
+
+relationship 6ae86f54-7b58-b2bd-2798-618b34e13df0
+	fromColumn: Fact_Inventory.Warehouse_ID
+	toColumn: Dim_Warehouse_ID.Warehouse_ID
+

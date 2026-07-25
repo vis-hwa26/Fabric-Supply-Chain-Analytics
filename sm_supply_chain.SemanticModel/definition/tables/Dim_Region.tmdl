@@ -1,0 +1,23 @@
+table Dim_Region
+	lineageTag: e6585218-e090-4d3e-b17a-ef0b751f475d
+	sourceLineageTag: [dbo].[Dim_Region]
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 65fe8a34-32fc-4c13-978e-9a6b5c123422
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Region = entity
+		mode: directLake
+		source
+			entityName: Dim_Region
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

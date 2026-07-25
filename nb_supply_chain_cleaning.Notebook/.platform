@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "nb_supply_chain_cleaning"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ae609285-6c28-bb4e-495f-fc80966e8326"
+  }
+}

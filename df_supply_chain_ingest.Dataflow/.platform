@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Dataflow",
+    "displayName": "df_supply_chain_ingest"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b6a6bfaa-b86e-b1b3-4d33-f90221ebb2cc"
+  }
+}

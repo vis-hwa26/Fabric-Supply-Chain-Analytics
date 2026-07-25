@@ -1,0 +1,23 @@
+table Dim_Supplier
+	lineageTag: 932311c5-7dcb-47d8-8021-c2a5201963c2
+	sourceLineageTag: [dbo].[Dim_Supplier]
+
+	column Supplier_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: e9fb8c26-5d5a-469a-b2f4-7f4c57426ccc
+		sourceLineageTag: Supplier_ID
+		summarizeBy: none
+		sourceColumn: Supplier_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Supplier = entity
+		mode: directLake
+		source
+			entityName: Dim_Supplier
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

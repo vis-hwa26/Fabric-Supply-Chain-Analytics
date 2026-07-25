@@ -1,0 +1,187 @@
+table Fact_Inventory
+	lineageTag: 1829aec0-0275-4424-9821-7461598568b5
+	sourceLineageTag: [dbo].[Fact_Inventory]
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: date
+		lineageTag: 5e810531-889c-46a2-ae47-68ffe249f740
+		sourceLineageTag: Date
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 20b15b85-d4c8-46f4-93f5-27e2cb898709
+		sourceLineageTag: SKU_ID
+		summarizeBy: none
+		sourceColumn: SKU_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 528695db-3991-4d7f-ba19-4663435e1aa4
+		sourceLineageTag: Warehouse_ID
+		summarizeBy: none
+		sourceColumn: Warehouse_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 8298e1d4-a578-4b41-a2c4-dfc801dd7872
+		sourceLineageTag: Supplier_ID
+		summarizeBy: none
+		sourceColumn: Supplier_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 0f881186-1a98-473d-a8c1-3a25b975b4f6
+		sourceLineageTag: Region
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU_Warehouse_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: e4223d2e-b38e-4299-8de1-a58740921551
+		sourceLineageTag: SKU_Warehouse_ID
+		summarizeBy: none
+		sourceColumn: SKU_Warehouse_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Units_Sold
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 7e6ab73c-9160-4647-b3e0-0031690b76b9
+		sourceLineageTag: Units_Sold
+		summarizeBy: sum
+		sourceColumn: Units_Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column Inventory_Level
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 3ab5ddf4-0746-418f-8345-c3603371cd0a
+		sourceLineageTag: Inventory_Level
+		summarizeBy: sum
+		sourceColumn: Inventory_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order_Quantity
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 2510c47a-ba29-4256-b24e-197cc46e18fd
+		sourceLineageTag: Order_Quantity
+		summarizeBy: sum
+		sourceColumn: Order_Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit_Cost
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 1719d46d-9e71-47db-83b6-57e81e012e11
+		sourceLineageTag: Unit_Cost
+		summarizeBy: sum
+		sourceColumn: Unit_Cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Unit_Price
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 8420fc01-fcf8-447d-95fd-8f9f9e22543b
+		sourceLineageTag: Unit_Price
+		summarizeBy: sum
+		sourceColumn: Unit_Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Promotion_Flag
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 502881fc-3c49-4eff-930d-cac20667b0fe
+		sourceLineageTag: Promotion_Flag
+		summarizeBy: sum
+		sourceColumn: Promotion_Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Demand_Forecast
+		dataType: double
+		sourceProviderType: float
+		lineageTag: 9657cf8f-84da-43ba-999f-b61f47cd70df
+		sourceLineageTag: Demand_Forecast
+		summarizeBy: sum
+		sourceColumn: Demand_Forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Stock_Status
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: f32b0b1a-d277-45c0-a357-c06363fe54ba
+		sourceLineageTag: Stock_Status
+		summarizeBy: none
+		sourceColumn: Stock_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier_Lead_Time_Days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 98a84b79-7435-4a04-be4c-de2f572f2828
+		sourceLineageTag: Supplier_Lead_Time_Days
+		summarizeBy: sum
+		sourceColumn: Supplier_Lead_Time_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reorder_Point
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: a7dd94be-43f9-4357-9fc7-148a28151118
+		sourceLineageTag: Reorder_Point
+		summarizeBy: sum
+		sourceColumn: Reorder_Point
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Inventory = entity
+		mode: directLake
+		source
+			entityName: Fact_Inventory
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

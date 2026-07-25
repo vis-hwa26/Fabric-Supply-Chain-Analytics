@@ -1,0 +1,86 @@
+table _Measures
+	lineageTag: fe3769ac-f1dc-48f8-9a70-357aec9e0455
+
+	measure 'Total Sales' = SUMX(Fact_Inventory,Fact_Inventory[Units_Sold]*Fact_Inventory[Unit_Price])
+		lineageTag: 40f49243-6a02-4288-a6df-7225a0a76537
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Cost' = SUMX(Fact_Inventory,Fact_Inventory[Units_Sold]*Fact_Inventory[Unit_Cost])
+		lineageTag: 48f5af85-0a45-47b2-8896-6e99fbc4496d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Margin' = [Total Sales] - [Total Cost]
+		lineageTag: 18cde12d-f103-4363-80f7-dc958cf3c858
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Unit Sold' = ```
+			SUM(Fact_Inventory[Units_Sold]) 
+			```
+		formatString: 0
+		lineageTag: 3f2564f8-0634-43e6-9573-65ad4bcd52d5
+
+	measure 'Row Max Flag' = ```
+			
+			VAR CurrentValue = [Total Unit Sold]
+			VAR RowMax = 
+			    CALCULATE(
+			        MAXX(ALLSELECTED(Dim_Region[Region]), [Total Unit Sold])
+			    )
+			RETURN 
+			    IF(CurrentValue = RowMax, 1, 0)
+			```
+		formatString: 0
+		lineageTag: 761cba4a-a843-4fe9-aae6-5e3c31446e42
+
+	measure 'Stockout Count' = CALCULATE(COUNTROWS(Fact_Inventory),Fact_Inventory[Stock_Status]="Below Reorder Point")
+		formatString: 0
+		lineageTag: e7dc7a84-e59c-4f73-8dfd-a87dd4b3d391
+
+	measure 'Reorder Count' = CALCULATE(COUNTROWS(Fact_Inventory),Fact_Inventory[Order_Quantity]>0)
+		formatString: 0
+		lineageTag: 958e5316-7911-49f7-a7bf-41f6068b71c5
+
+	measure 'Average Lead Time' = AVERAGE(Fact_Inventory[Supplier_Lead_Time_Days])
+		lineageTag: 63c3f187-77e0-42df-a708-78a60b0ace6d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Stock Rate' = ```
+			DIVIDE([Stockout Count],COUNTROWS(Fact_Inventory),0) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3f7b8477-bf52-42f8-8346-2c78fffd3a34
+
+	measure 'Max Lead Time' = MAXX(VALUES(Fact_Inventory[Supplier_ID]),[Average Lead Time]) & "Days"
+		lineageTag: e41e7e98-8806-4f4f-9b11-138343f02890
+
+	measure 'Forecast Error' = AVERAGEX(Fact_Inventory,ABS(Fact_Inventory[Units_Sold] - Fact_Inventory[Demand_Forecast]))
+		lineageTag: 741c9570-1f82-4638-ac94-6d5e264cfd51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'easure 2'
+		lineageTag: 41a00bb6-6421-45cc-8600-4ff50024bb90
+
+	measure 'Forecast Accuracy %' = 1-DIVIDE([Forecast Error],AVERAGE(Fact_Inventory[Units_Sold]),0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3e709f5f-956f-4a94-be3e-a541fd3a0e3f
+
+	column Column
+		formatString: 0
+		lineageTag: 09ba6fce-1d9c-42b7-ab1d-5e6a3a6206d0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = da179a4f9cf041a3a642fb87b6d20869
+

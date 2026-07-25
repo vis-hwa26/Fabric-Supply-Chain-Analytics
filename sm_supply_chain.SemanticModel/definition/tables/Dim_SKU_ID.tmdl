@@ -1,0 +1,23 @@
+table Dim_SKU_ID
+	lineageTag: fbf8a532-a78a-4aaa-8543-9329eb03d143
+	sourceLineageTag: [dbo].[Dim_SKU_ID]
+
+	column SKU_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 7deec802-e174-4b63-aef9-fb35cf719059
+		sourceLineageTag: SKU_ID
+		summarizeBy: none
+		sourceColumn: SKU_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_SKU_ID = entity
+		mode: directLake
+		source
+			entityName: Dim_SKU_ID
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

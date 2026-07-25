@@ -1,0 +1,66 @@
+table Dim_Sku_Warehouse
+	lineageTag: 0a641a1e-bf39-4b14-917d-43282cfcd0c4
+	sourceLineageTag: [dbo].[Dim_Sku_Warehouse]
+
+	column SKU_Warehouse_ID
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 1713c341-c894-4813-82eb-a345f0c31147
+		sourceLineageTag: SKU_Warehouse_ID
+		summarizeBy: none
+		sourceColumn: SKU_Warehouse_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: a01b4b82-279f-4617-ae73-50945c7dae42
+		sourceLineageTag: SKU_ID
+		summarizeBy: none
+		sourceColumn: SKU_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Warehouse_ID
+		dataType: string
+		sourceProviderType: varchar(8000)
+		lineageTag: 70894836-4798-47f1-b05f-45f894f8fbe6
+		sourceLineageTag: Warehouse_ID
+		summarizeBy: none
+		sourceColumn: Warehouse_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reorder_Point
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 52b93ca7-d657-4c41-8fdc-68d99ca66571
+		sourceLineageTag: Reorder_Point
+		summarizeBy: none
+		sourceColumn: Reorder_Point
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier_Lead_Time_Days
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: c5fa8e36-d173-490d-a31d-f449d02511e6
+		sourceLineageTag: Supplier_Lead_Time_Days
+		summarizeBy: none
+		sourceColumn: Supplier_Lead_Time_Days
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Sku_Warehouse = entity
+		mode: directLake
+		source
+			entityName: Dim_Sku_Warehouse
+			schemaName: dbo
+			expressionSource: DatabaseQuery
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,29 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "df_supply_chain_ingest",
+  "queryGroups": [],
+  "documentLocale": "en-US",
+  "queriesMetadata": {
+    "supply_chain_dataset1 csv": {
+      "queryId": "faaa7f66-a9c4-45b0-8d56-2761b992e28a",
+      "queryName": "supply_chain_dataset1 csv",
+      "loadEnabled": false
+    },
+    "supply_chain_dataset1 csv_DataDestination": {
+      "queryId": "1f3df24b-7852-4273-86a1-b2bf8397eb99",
+      "queryName": "supply_chain_dataset1 csv_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"c604a9a6-ef2b-4fea-87da-3291679a16b6\",\"DatasourceId\":\"3e1ac6aa-c535-490d-9a75-5d0fe767837b\"}"
+    }
+  ]
+}
