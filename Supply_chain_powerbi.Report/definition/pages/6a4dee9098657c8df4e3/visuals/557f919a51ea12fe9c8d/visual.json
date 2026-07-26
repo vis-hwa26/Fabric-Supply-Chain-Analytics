@@ -126,51 +126,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "23d9768beb6b71920307",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Average Lead Time"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "51d188bb4bb86121378a",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Stockout Count"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9aa66dd6cd5728d9348c",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Inventory"
-              }
-            },
-            "Property": "Supplier_ID"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

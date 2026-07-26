@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "4249ee0306500d2114a3",
+  "name": "4e8b1f082432c95db0b7",
   "position": {
-    "x": 602.12429690465513,
-    "y": 39.576244866972637,
-    "z": 1,
-    "height": 146.99748093446979,
-    "width": 203.53497360157354,
-    "tabOrder": 1
+    "x": 867.85051244004273,
+    "y": 125.79592118430587,
+    "z": 2001,
+    "height": 128.62279581766106,
+    "width": 329.33089478587942,
+    "tabOrder": 2001
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Forecast Accuracy %"
+                  "Property": "Forecast Accuracy % (No Promotion)"
                 }
               },
-              "queryRef": "_Measures.Forecast Accuracy %",
-              "nativeQueryRef": "Forecast Accuracy %"
+              "queryRef": "_Measures.Forecast Accuracy % (No Promotion)",
+              "nativeQueryRef": "Forecast Accuracy % (No Promotion)"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Forecast Accuracy %"
+                "Property": "Forecast Accuracy % (No Promotion)"
               }
             },
             "direction": "Descending"
@@ -56,7 +56,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "73b200e3e2a41016b805",
+        "name": "a92d4dc0ec08307b4282",
         "field": {
           "Measure": {
             "Expression": {
@@ -64,7 +64,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Forecast Accuracy %"
+            "Property": "Forecast Accuracy % (No Promotion)"
           }
         },
         "type": "Advanced"

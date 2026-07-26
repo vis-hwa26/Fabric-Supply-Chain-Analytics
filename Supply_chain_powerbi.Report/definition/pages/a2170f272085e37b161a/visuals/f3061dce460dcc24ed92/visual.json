@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
   "name": "f3061dce460dcc24ed92",
   "position": {
-    "x": 9.89406121674316,
-    "y": 0,
+    "x": 0,
+    "y": 49.470306083715791,
     "z": 0,
-    "height": 343.46526795265538,
-    "width": 477.74181303702682,
+    "height": 669.96928810517954,
+    "width": 740.64115393905934,
     "tabOrder": 0
   },
   "visual": {
@@ -99,12 +99,129 @@
         "isDefaultSort": true
       }
     },
+    "objects": {
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableTitleDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "seriesLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Actual Sales & Total Forecasted Demand'"
+                }
+              }
+            },
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "titleBold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actual Unit Sales V/S Assumed Forecast'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [
       {
-        "name": "44e17c5034b32d4ea095",
+        "name": "406f2d00a19052404059",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Fact_Inventory"
+              }
+            },
+            "Property": "SKU_ID"
+          }
+        },
+        "type": "TopN"
+      },
+      {
+        "name": "4f562f4c4e5c5017924e",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -123,7 +240,7 @@
         "type": "Advanced"
       },
       {
-        "name": "ac6d37aa8d98894bb75e",
+        "name": "4c4d518a7e512ce1a72c",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -140,20 +257,6 @@
           }
         },
         "type": "Advanced"
-      },
-      {
-        "name": "926aa603bb08c5770b5d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Inventory"
-              }
-            },
-            "Property": "SKU_ID"
-          }
-        },
-        "type": "Categorical"
       }
     ]
   }

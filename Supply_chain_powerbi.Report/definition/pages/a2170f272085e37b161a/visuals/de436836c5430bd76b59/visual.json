@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
-  "name": "63317a0f38d08de4eb6d",
+  "name": "de436836c5430bd76b59",
   "position": {
-    "x": 689.75741053866591,
-    "y": 186.57372580144241,
-    "z": 4,
-    "height": 343,
-    "width": 478,
-    "tabOrder": 4
+    "x": 867.85051244004273,
+    "y": 7.06718658338797,
+    "z": 2002,
+    "height": 118.7287346009179,
+    "width": 312.36964698574832,
+    "tabOrder": 2002
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,29 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Forecast Accuracy %"
+                  "Property": "Forecast Accuracy % (Promotion)"
                 }
               },
-              "queryRef": "_Measures.Forecast Accuracy %",
-              "nativeQueryRef": "Forecast Accuracy %"
-            }
-          ]
-        },
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact_Inventory"
-                    }
-                  },
-                  "Property": "Promotion_Flag"
-                }
-              },
-              "queryRef": "Fact_Inventory.Promotion_Flag",
-              "nativeQueryRef": "Sum of Promotion_Flag"
+              "queryRef": "_Measures.Forecast Accuracy % (Promotion)",
+              "nativeQueryRef": "Forecast Accuracy % (Promotion)"
             }
           ]
         }
@@ -60,7 +42,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Forecast Accuracy %"
+                "Property": "Forecast Accuracy % (Promotion)"
               }
             },
             "direction": "Descending"
@@ -74,7 +56,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "375613ad37d110488410",
+        "name": "5b5749203b7b46e0b29d",
         "field": {
           "Measure": {
             "Expression": {
@@ -82,21 +64,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Forecast Accuracy %"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "9187a34d368e4d572410",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Fact_Inventory"
-              }
-            },
-            "Property": "Promotion_Flag"
+            "Property": "Forecast Accuracy % (Promotion)"
           }
         },
         "type": "Advanced"

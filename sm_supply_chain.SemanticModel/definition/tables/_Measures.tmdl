@@ -62,12 +62,19 @@ table _Measures
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	measure 'easure 2'
-		lineageTag: 41a00bb6-6421-45cc-8600-4ff50024bb90
-
 	measure 'Forecast Accuracy %' = 1-DIVIDE([Forecast Error],AVERAGE(Fact_Inventory[Units_Sold]),0)
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 3e709f5f-956f-4a94-be3e-a541fd3a0e3f
+
+	measure 'Forecast Accuracy % (Promotion)' = CALCULATE([Forecast Accuracy %], Fact_Inventory[Promotion_Flag]=1)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7426f5eb-c3f0-42e5-9a54-75d699beca8c
+
+	measure 'Forecast Accuracy % (No Promotion)' = ```
+			CALCULATE([Forecast Accuracy %],Fact_Inventory[Promotion_Flag]=0) 
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b4c498ed-febd-4121-86dd-eda977877547
 
 	column Column
 		formatString: 0
